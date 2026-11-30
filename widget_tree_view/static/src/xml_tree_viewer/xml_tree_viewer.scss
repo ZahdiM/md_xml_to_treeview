@@ -1,0 +1,45 @@
+.o_field_xml_tree_viewer {
+    .o_xml_tree_viewer {
+        max-height: 600px;
+        overflow: auto;
+        padding: 8px 10px;
+        border: 1px solid $border-color;
+        border-radius: 4px;
+        font-family: $font-family-monospace;
+        font-size: 0.9em;
+    }
+    .o_xml_tree_toolbar {
+        font-family: $font-family-base;
+    }
+    .o_xml_tree_children {
+        margin-left: 9px;
+        padding-left: 12px;
+        border-left: 1px dotted $border-color;
+    }
+    .o_xml_tree_label {
+        white-space: nowrap;
+        line-height: 1.6;
+    }
+    .o_xml_tree_toggle {
+        cursor: pointer;
+    }
+    .o_xml_tree_tag {
+        font-weight: bold;
+        color: #7c3aed;
+    }
+    .o_xml_tree_attr {
+        margin-left: 6px;
+        color: #b45309;
+    }
+    .o_xml_tree_attr_value {
+        color: #0e7490;
+    }
+    .o_xml_tree_eq {
+        margin: 0 4px;
+        color: $text-muted;
+    }
+    .o_xml_tree_text {
+        color: #15803d;
+        white-space: pre-wrap;
+    }
+}

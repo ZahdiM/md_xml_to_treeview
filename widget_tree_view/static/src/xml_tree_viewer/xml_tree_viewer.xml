@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="widget_tree_view.XmlTreeViewerField">
+        <div class="o_field_xml_tree_viewer w-100">
+            <t t-call="web.BinaryField"/>
+            <div t-if="this.tree.root or this.tree.error or this.tree.loading" class="o_xml_tree_viewer mt-2">
+                <div t-if="this.tree.loading and !this.tree.root" class="text-muted">
+                    <i class="oi oi-spin me-1" data-icon="autorenew"/>Loading...
+                </div>
+                <div t-elif="this.tree.error" class="alert alert-warning mb-0" role="alert" t-out="this.tree.error"/>
+                <t t-else="">
+                    <div class="o_xml_tree_toolbar mb-1">
+                        <button type="button" class="btn btn-link btn-sm p-0 me-3 o_xml_tree_expand_all" t-on-click="() => this.expandAll()">
+                            <i class="oi me-1" data-icon="add"/>Expand all
+                        </button>
+                        <button type="button" class="btn btn-link btn-sm p-0 o_xml_tree_collapse_all" t-on-click="() => this.collapseAll()">
+                            <i class="oi me-1" data-icon="remove"/>Collapse all
+                        </button>
+                    </div>
+                    <ul class="o_xml_tree list-unstyled mb-0">
+                        <XmlTreeNode node="this.tree.root"/>
+                    </ul>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="widget_tree_view.XmlTreeNode">
+        <li class="o_xml_tree_node">
+            <div class="o_xml_tree_label">
+                <span t-if="this.props.node.children.length" role="button"
+                      class="o_xml_tree_toggle oi oi-fw" t-att-data-icon="this.props.node.expanded ? 'arrow_drop_down' : 'arrow_right'"
+                      t-on-click="() => this.toggle()"/>
+                <span t-else="" class="oi oi-fw"/>
+                <span class="o_xml_tree_tag" t-out="this.props.node.name"/>
+                <t t-foreach="this.props.node.attrs" t-as="attr" t-key="attr_index">
+                    <span class="o_xml_tree_attr"><t t-out="attr.name"/>="<span class="o_xml_tree_attr_value" t-out="attr.value"/>"</span>
+                </t>
+                <t t-if="this.props.node.text">
+                    <span class="o_xml_tree_eq">=</span>
+                    <span class="o_xml_tree_text" t-out="this.props.node.text"/>
+                </t>
+            </div>
+            <ul t-if="this.props.node.children.length and this.props.node.expanded" class="o_xml_tree_children list-unstyled mb-0">
+                <t t-foreach="this.props.node.children" t-as="child" t-key="child_index">
+                    <XmlTreeNode node="child"/>
+                </t>
+            </ul>
+        </li>
+    </t>
+
+</templates>
