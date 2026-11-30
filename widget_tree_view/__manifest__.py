@@ -12,9 +12,9 @@
                 odoo app
                 .""",
     "author": "Mediod Consulting PVT Ltd",
-    "website": "https://mediodconsulting.com",
+    "website": "https://mediodconsulting.odoo.com/",
     "category": "Tools",
-    "version": "11.0.1.0.0",
+    "version": "13.0.1.0.0",
     "license": "LGPL-3",
     'maintainer': 'Zahid Mehmood',
     "images": ["static/description/banner.png"],
